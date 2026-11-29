@@ -10,6 +10,7 @@ import { DoctorsService } from '../../../../endpoints/doctors.service';
 import { NursesService } from '../../../../endpoints/nurses.service';
 import { OtherProfessionalsService } from '../../../../endpoints/other-professionals.service';
 import { ConversationService } from '../../../../endpoints/conversation.service';
+import { ProfessionalsService } from '../../../../endpoints/professionals.service';
 import { Subscription, filter } from 'rxjs';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -83,6 +84,7 @@ export class ClientPanelComponent implements OnInit, OnDestroy {
     private nurseEndpoint: NursesService,
     private otherProfessionalEndpoint: OtherProfessionalsService,
     private conversationEndpoint: ConversationService,
+    private professionalsEndpoint: ProfessionalsService,
     private route: ActivatedRoute,
     private router: Router
   ){
@@ -339,7 +341,42 @@ export class ClientPanelComponent implements OnInit, OnDestroy {
       seen.add(key);
       list.push(entry);
     }
-    this.recentProfessionals = list;
+
+    if (list.length) {
+      this.recentProfessionals = list;
+    } else {
+      // No consult history yet — show the general directory instead of hiding the row.
+      this.loadFallbackProfessionals();
+    }
+  }
+
+  /** Shown when the client has no appointment history: a sample of available professionals on the platform. */
+  private loadFallbackProfessionals(): void {
+    this.professionalsEndpoint.get({ availability: 'available' }).subscribe({
+      next: (response: any) => {
+        const sections = response?.sections || {};
+        const list: RecentProfessional[] = [];
+
+        for (const item of sections.doctors?.items || []) {
+          if (item?.id && item?.user) {
+            list.push({ type: 'doctor', id: item.id, name: item.user.name, passport: item.user.passport, subtitle: item.specialization });
+          }
+        }
+        for (const item of sections.nurses?.items || []) {
+          if (item?.id && item?.user) {
+            list.push({ type: 'nurse', id: item.id, name: item.user.name, passport: item.user.passport, subtitle: item.specialization });
+          }
+        }
+        for (const item of sections.other_professionals?.items || []) {
+          if (item?.id && item?.user) {
+            list.push({ type: 'other_professional', id: item.id, name: item.user.name, passport: item.user.passport, subtitle: item.professional_type });
+          }
+        }
+
+        this.recentProfessionals = list;
+      },
+      error: () => { this.recentProfessionals = []; }
+    });
   }
 
   firstName(name?: string | null): string {
