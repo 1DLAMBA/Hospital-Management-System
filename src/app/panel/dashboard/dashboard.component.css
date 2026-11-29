@@ -15,15 +15,19 @@
 }
 
 .mob-nav {
-    width: 100%;
+    position: fixed; /* Fix the position at the bottom; also the indicator's containing block */
+    left: 16px;
+    right: 16px;
+    bottom: 16px; /* floats above the bottom edge instead of sitting flush */
+    width: auto;
     background-color: #17224d;
     z-index: 6;
-    position: fixed; /* Fix the position at the bottom; also the indicator's containing block */
-    bottom: 0; /* Stick to the bottom */
     display: flex; /* Use flexbox for button alignment */
     justify-content: space-around; /* Space buttons evenly */
     align-items: center;
     padding: 8px 6px; /* Add some padding */
+    border-radius: var(--ph-radius-lg, 18px);
+    box-shadow: 0 8px 32px rgba(23, 34, 77, 0.22);
 }
 
 /* The single white pill. It slides and resizes to sit behind whichever item
@@ -140,11 +144,10 @@
     }
 
     .mob-nav{
-        width: 100vw;
         /* display: none; */
         background-color: #17224d;
         z-index: 6;
-        
+
     }
 
     .d-ovr{
@@ -169,15 +172,16 @@
 }
 @media (min-width: 500px) {
     .header {
-        margin-left: 17%;
-        width: 83%;
+        /* Sidebar now floats 16px off the left edge with a 16px gap before
+           content, instead of sitting flush — keep content clear of both. */
+        margin-left: calc(17% + 32px);
+        width: calc(83% - 32px);
     }
 }
 
 @media (min-width: 499px){
 
     .mob-nav{
-        width: 100%;
         display: none;
     }
     .mob-head{

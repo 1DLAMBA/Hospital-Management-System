@@ -33,6 +33,9 @@
     --ph-radius-lg: 18px;
     --ph-radius-pill: 999px;
     --ph-shadow: 0 1px 2px rgba(16, 25, 58, 0.06), 0 4px 16px rgba(16, 25, 58, 0.06);
+    /* Space a fixed mobile element must leave above the floating bottom nav
+       (16px inset + ~59px tall + a small gap) so nothing renders under it. */
+    --ph-mobnav-clearance: 88px;
 }
 
 /* Record identifiers — licence numbers, staff IDs, timestamps, phone numbers.

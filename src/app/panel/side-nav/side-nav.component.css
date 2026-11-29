@@ -1,12 +1,16 @@
 .side-body{
     background-color: #17224d !important;
-    color: white;  
-    height: 100vh;
+    color: white;
     width: 17%;
     position: fixed;
+    top: 16px;
+    left: 16px;
+    bottom: 16px; /* top+bottom insets give a floating card, auto-sized height */
     display: flex;
     flex-direction: column;
-    
+    border-radius: var(--ph-radius-lg, 18px);
+    box-shadow: 0 8px 32px rgba(23, 34, 77, 0.22);
+    overflow: hidden; /* clip content to the rounded corners */
 }
 
 .side-btn{

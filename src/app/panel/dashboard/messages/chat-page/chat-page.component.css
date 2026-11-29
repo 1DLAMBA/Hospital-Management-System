@@ -851,3 +851,23 @@ footer{
     font-size: 0.9rem;
   }
 }
+
+/* Below 499px the floating bottom nav (app-dashboard's .mob-nav) takes over
+   from the desktop sidebar. It's fixed and sits on top of normal page flow,
+   so the composer — previously just the last flex child in .chat-container —
+   could end up rendered underneath it. Pin the composer above the nav
+   instead, with side insets that scale with the viewport like the nav's own,
+   and give the message list enough bottom padding to clear both. */
+@media (max-width: 499px) {
+  .composer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--ph-mobnav-clearance, 88px);
+    z-index: 7;
+  }
+
+  .chat-body {
+    padding-bottom: 9rem;
+  }
+}
