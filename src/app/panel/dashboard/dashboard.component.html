@@ -254,7 +254,7 @@ header="Edit Profile"
   <button
     type="button"
     class="medical-ai-fab"
-    [class.medical-ai-fab--hidden]="medicalAiOpen"
+    [class.medical-ai-fab--hidden]="medicalAiOpen || isChatThreadRoute()"
     (click)="openMedicalAi()"
     aria-label="Open Medical AI assistant"
     title="Medical AI">

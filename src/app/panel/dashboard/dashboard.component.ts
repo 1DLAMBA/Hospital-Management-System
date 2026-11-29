@@ -373,6 +373,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   /**
+   * True on a single chat thread (/panel/messages/:id), where the composer's
+   * send button sits bottom-right — the same corner the Medical AI launcher
+   * floats in. The launcher fades out there so the two never overlap.
+   */
+  isChatThreadRoute(): boolean {
+    const url = this.router.url.split('?')[0];
+    return /^\/panel\/messages\/.+/.test(url);
+  }
+
+  /**
    * Slides the mobile bottom-nav's white indicator under the active item.
    * Deferred a tick so Angular has applied `active`/`*ngIf` classes first.
    */
